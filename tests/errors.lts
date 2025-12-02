@@ -1,0 +1,124 @@
+// Testes de erros semanticos (arquivo deve falhar na compilacao)
+
+// ERRO: funcao int sem return
+function int semReturn() {
+    let int x = 10;
+    print(x);
+}
+
+// ERRO: funcao void com return de valor
+function void voidComValor() {
+    return 10;
+}
+
+// ERRO: funcao int com return sem valor
+function int intSemValor() {
+    return;
+}
+
+// ERRO: tipo de retorno incompativel
+function int tipoRetornoErrado() {
+    return "string";
+}
+
+// ERRO: funcao str sem return
+function str strSemReturn() {
+    let str s = "hello";
+    print(s);
+}
+
+// ERRO: uso de atributo inexistente em 'this'
+class Pessoa {
+    str nome;
+
+    Pessoa constructor(str nome) {
+        this.nome = nome;
+    }
+    
+    void mostrarIdade() {
+        print(this.idade); // 'idade' nao existe
+    }
+}
+
+function void main() {
+    let int x = 10;
+    
+    // ERRO: variavel nao declarada
+    y = 5;
+    
+    // ERRO: redeclaracao de variavel
+    let int x = 20;
+    
+    // ERRO: tipo incompativel na atribuicao
+    let str s = 42;
+
+    // ERRO: atribuicao em constante
+    const int c = 100;
+    c = 200;
+    
+    // ERRO: break fora de loop
+    break;
+    
+    // ERRO: tipo incompativel em operacao
+    let real r = 5.5;
+    let bool b = r + 10;
+    
+    // ERRO: funcao nao declarada
+    funcaoInexistente();
+    
+    // ERRO: cast invalido de string para int
+    let str texto = "hello";
+    let int numero = int(texto);
+    
+    // ERRO: cast invalido de string para bool
+    let bool flag = bool(texto);
+    
+    // ERRO: concatenacao invalida (string + int)
+    let str msg = "Valor: " + 10;
+    
+    // ERRO: operacao entre tipos incompativeis
+    let int resultado = texto * 2;
+
+    // ===== ERROS DE VETORES =====
+    // 1. Índice string em array
+    let int[3] arr1;
+    arr1["0"] = 10;
+
+    // 2. Índice real em array
+    let real r1 = 1.5;
+    arr1[r1] = 20;
+
+    // 3. Número de índices excedente
+    let int[2][2] mat;
+    mat[0][1][2] = 5;
+
+    // 4. Número de índices insuficiente
+    let int[3][3] mat2;
+    let int vparcial = mat2[0];
+
+    // 5. Indexar variável não-array
+    let int naoArray = 7;
+    naoArray[0] = 3;
+
+    // 6. Atribuição a array constante
+    const int[2] arrConst = [1, 2];
+    arrConst[0] = 10;
+
+    // 7. Dimensões incompatíveis em inicialização de array
+    let int[2][2] arrInitErr = [[1, 2, 3], [4, 5, 6]];
+    const int[2] arrInitErr2 = [1, 2, 3];
+    
+    // Chamadas de funcoes com erro
+    let int val1 = semReturn();
+    voidComValor();
+    let int val2 = intSemValor();
+    let int val3 = tipoRetornoErrado();
+    let str val4 = strSemReturn();
+
+    // Uso de 'this' fora de classe
+    let int id = this.id;
+
+    // Acesso a atributo inexistente
+    let Pessoa p = Pessoa();
+    let str nomePessoa = p.nomeInexistente;
+}

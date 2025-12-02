@@ -1,0 +1,27 @@
+// Teste de caracteres especiais em strings
+
+function int main() {
+    print("=== Teste de Caracteres Especiais ===");
+    
+    print("Teste 1: Nova linha");
+    print("Linha 1\nLinha 2\nLinha 3");
+    
+    print("Teste 2: Tab");
+    print("Coluna1\tColuna2\tColuna3");
+    
+    print("Teste 3: Barra invertida");
+    print("Caminho: C:\\Users\\pasta\\arquivo.txt");
+    
+    print("Teste 4: Aspas");
+    print("Ele disse: \"Olá, mundo!\"");
+    
+    print("Teste 5: Múltiplos caracteres");
+    print("Nome:\tJoão\nIdade:\t25\nCidade:\t\"São Paulo\"");
+    
+    print("Teste 6: Retorno de carro");
+    print("Antes\rDepois");
+    
+    print("=== Fim dos testes ===");
+    
+    return 0;
+}

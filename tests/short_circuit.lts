@@ -1,0 +1,73 @@
+// Teste de curto-circuito em operações lógicas
+
+function int divide(int a, int b) {
+    print("divide() foi chamado");
+    return a / b;
+}
+
+function bool check(bool val) {
+    print("check() foi chamado");
+    return val;
+}
+
+function int main() {
+    print("=== Teste de Curto-Circuito ===");
+
+    // Teste 1: AND com primeiro operando false
+    print("Teste 1: false && check(true)");
+    print("Esperado: check() NAO deve ser chamado");
+    let bool result1 = false && check(true);
+    print("Resultado: ");
+    if (result1) {
+        print("true");
+    } else {
+        print("false");
+    }
+
+    // Teste 2: AND com primeiro operando true
+    print("Teste 2: true && check(false)");
+    print("Esperado: check() DEVE ser chamado");
+    let bool result2 = true && check(false);
+    print("Resultado: ");
+    if (result2) {
+        print("true");
+    } else {
+        print("false");
+    }
+
+    // Teste 3: OR com primeiro operando true
+    print("Teste 3: true || check(true)");
+    print("Esperado: check() NAO deve ser chamado");
+    let bool result3 = true || check(true);
+    print("Resultado: ");
+    if (result3) {
+        print("true");
+    } else {
+        print("false");
+    }
+
+    // Teste 4: OR com primeiro operando false
+    print("Teste 4: false || check(true)");
+    print("Esperado: check() DEVE ser chamado");
+    let bool result4 = false || check(true);
+    print("Resultado: ");
+    if (result4) {
+        print("true");
+    } else {
+        print("false");
+    }
+
+    // Teste 5: Evitando divisão por zero com curto-circuito
+    print("Teste 5: (5 > 0) || (divide(10, 0) == 0)");
+    print("Esperado: divide() NAO deve ser chamado (sem erro)");
+    let bool result5 = (5 > 0) || (divide(10, 0) == 0);
+    print("Resultado: ");
+    if (result5) {
+        print("true");
+    } else {
+        print("false");
+    }
+
+    print("=== Todos os testes concluidos ===");
+    return 0;
+}

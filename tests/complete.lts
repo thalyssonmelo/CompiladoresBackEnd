@@ -1,0 +1,56 @@
+// Teste completo integrando várias funcionalidades
+
+class Calculadora {
+    int memoria;
+    
+    Calculadora constructor() {
+        this.memoria = 0;
+    }
+    
+    int adicionar(int valor) {
+        this.memoria = this.memoria + valor;
+        return this.memoria;
+    }
+    
+    int subtrair(int valor) {
+        this.memoria = this.memoria - valor;
+        return this.memoria;
+    }
+    
+    int obterMemoria() {
+        return this.memoria;
+    }
+}
+
+function void main() {
+    // Usando a calculadora
+    let Calculadora calc = null;
+    calc = new Calculadora();
+
+    let int resultado1 = calc.adicionar(10);
+    print(resultado1);
+
+    let int resultado2 = calc.adicionar(5);
+    print(resultado2);
+
+    let int resultado3 = calc.subtrair(3);
+    print(resultado3);
+
+    let int memoria_final = calc.obterMemoria();
+    print(memoria_final);
+
+    // Testando com loops
+    let int[5] valores;
+    valores[0] = 1;
+    valores[1] = 2;
+    valores[2] = 3;
+    valores[3] = 4;
+    valores[4] = 5;
+
+    for (let int i = 0; i < 5; i = i + 1) {
+        calc.adicionar(valores[i]);
+    }
+
+    print(calc.obterMemoria());
+}
+

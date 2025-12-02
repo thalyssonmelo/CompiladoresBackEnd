@@ -1,0 +1,79 @@
+// Testes de vetores (arrays) 1D e 2D com acesso válido
+
+function void preencher1D(int[5] v) {
+    for (let int i = 0; i < 5; i = i + 1) {
+        v[i] = i * 10;
+    }
+}
+
+function void imprimir1D(int[5] v) {
+    for (let int i = 0; i < 5; i = i + 1) {
+        print("v[" + str(i) + "] =", v[i]);
+    }
+}
+
+function int soma1D(int[5] v) {
+    let int s = 0;
+    for (let int i = 0; i < 5; i = i + 1) {
+        s = s + v[i];
+    }
+    return s;
+}
+
+function void preencher2D(int[3][3] m) {
+    for (let int i = 0; i < 3; i = i + 1) {
+        for (let int j = 0; j < 3; j = j + 1) {
+            m[i][j] = (i + 1) * (j + 1);
+        }
+    }
+}
+
+function void imprimir2D(int[3][3] m) {
+    for (let int i = 0; i < 3; i = i + 1) {
+        for (let int j = 0; j < 3; j = j + 1) {
+            print("m[" + str(i) + "][" + str(j) + "] =", m[i][j]);
+        }
+    }
+}
+
+function int diagonal(int[3][3] m) {
+    let int d = 0;
+    for (let int i = 0; i < 3; i = i + 1) {
+        d = d + m[i][i];
+    }
+    return d;
+}
+
+function void main() {
+    // Array 1D
+    let int[5] v;
+    preencher1D(v); // v = [0, 10, 20, 30, 40]
+    imprimir1D(v);
+    let int total = soma1D(v); // deve ser 0+10+20+30+40 = 100
+    print("Soma =", total);
+    
+    // Operações compostas em elementos
+    v[0] += 5;
+    v[1] *= 2;
+    print("v[0] =", v[0], "v[1] =", v[1]); // v[0] = 5, v[1] = 20
+    
+    // Array 2D
+    let int[3][3] m;
+    preencher2D(m);
+    imprimir2D(m);
+    let int diag = diagonal(m); // 1 + 4 + 9 = 14
+    print("Diagonal =", diag);
+    
+    // Atribuição direta
+    m[0][0] = 99;
+    print("m[0][0] =", m[0][0]);
+    
+    // Mistura com real em expressão
+    let real x = m[0][0] + 0.5;
+    print("x =", x);
+
+    // Inicialização de arrays
+    const int[2] binario = [0, 1];
+    let int[2][2] identidade = [[1, 0], [0, 1]];
+
+}

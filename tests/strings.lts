@@ -1,0 +1,63 @@
+// Testes de strings: print, input, concatenacao, cast
+
+function void main() {
+    // === PRINT com multiplos parametros ===
+    print("Ola", "Mundo" + "!");
+    
+    let int x = 10;
+    let int y = 20;
+    print("x =", x, ", y =", y);
+    
+    let str nome = "Joao";
+    let int idade = 25;
+    print("Nome:", nome, "Idade:", idade);
+    
+    // === CONCATENACAO ===
+    let str saudacao = "Ola" + " " + "Mundo";
+    print(saudacao);
+    
+    let str parte1 = "Hello";
+    let str parte2 = "World";
+    let str completo = parte1 + " " + parte2;
+    print(completo);
+    
+    let str msg = "A soma de " + "5 e 3 e";
+    print(msg, 8);
+    
+    // === INPUT com multiplas variaveis ===
+    let int a, b, c;
+    print("Digite tres numeros:");
+    input(a, b, c);
+    print("Voce digitou:", a, b, c);
+    
+    let str nome1, nome2;
+    print("Digite dois nomes:");
+    input(nome1, nome2);
+    print("Nomes:", nome1, "e", nome2);
+    
+    // === CAST ===
+    // Int para Real
+    let int valor_int = 42;
+    let real valor_real = real(valor_int);
+    print("Int->Real:", valor_int, "->", valor_real);
+    
+    // Real para Int
+    let real pi = 3.14;
+    let int pi_int = int(pi);
+    print("Real->Int:", pi, "->", pi_int);
+    
+    // Para String
+    let str num_str = str(valor_int);
+    print("Int->String:", num_str);
+    
+    // Para Bool
+    let int zero = 0;
+    let int nao_zero = 5;
+    let bool falso = bool(zero);
+    let bool verdadeiro = bool(nao_zero);
+    print("Int->Bool:", falso, verdadeiro);
+    
+    // Cast em expressoes
+    let int result = int(5.5 + 4.5);
+    print("Cast expressao:", result);
+}
